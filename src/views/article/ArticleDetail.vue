@@ -92,7 +92,8 @@
 
         <!-- 特色图片 Featured Image -->
         <div v-if="article.coverImage" class="featured-image">
-          <img :src="article.coverImage" :alt="article.title" class="featured-image-content" loading="lazy" />
+          <img :src="article.coverImage" :alt="article.title" class="featured-image-content" loading="lazy"
+            @click="openViewer" />
           <div v-if="article.imageCaption" class="image-caption">
             {{ article.imageCaption }}
           </div>
@@ -260,6 +261,8 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import Viewer from 'viewerjs'
+import 'viewerjs/dist/viewer.css'
 import { useLoading } from '@/composables/useLoading'
 import ArticleDetailSkeleton from '@/components/articles/ArticleDetailSkeleton.vue'
 import ErrorDisplay from '@/components/core/ErrorDisplay.vue'
@@ -595,6 +598,44 @@ const updateActiveHeading = () => {
   }
 }
 
+const openViewer = () => {
+  if (!article.value.coverImage) return
+
+  // 1. 动态创建一个隐藏容器和图片
+  const container = document.createElement('div')
+  const img = document.createElement('img')
+  img.src = article.value.coverImage
+  container.appendChild(img)
+  // 不插入页面，Viewer.js 也能工作，但为了保险可以追加到 body 并隐藏
+  container.style.display = 'none'
+  document.body.appendChild(container)
+
+  // 2. 初始化 Viewer 实例
+  const viewer = new Viewer(container, {
+    toolbar: {
+      zoomIn: true,
+      zoomOut: true,
+      rotateLeft: true,
+      rotateRight: true,
+      reset: true,
+      // 单张图不需要上一张/下一张，关掉
+      prev: false,
+      next: false
+    },
+    navbar: false, // 隐藏底部缩略图导航
+    title: false,  // 隐藏标题
+  })
+
+  // 3. 手动触发查看
+  viewer.view()
+
+  // 4. 监听关闭事件，进行清理
+  container.addEventListener('hidden', () => {
+    viewer.destroy()
+    document.body.removeChild(container)
+  }, { once: true }) // 只执行一次
+}
+
 // 方法：回到顶部
 const scrollToTop = () => {
   window.scrollTo({
@@ -705,8 +746,9 @@ $breakpoint-mobile: 768px;
 
   // 文章头部
   .article-header {
+    max-width: 800px;
     margin-bottom: 2rem;
-    padding: 2rem;
+    padding: 1rem;
     background: $card-bg;
 
     .back-button {
@@ -981,8 +1023,9 @@ $breakpoint-mobile: 768px;
   .featured-image-content {
     max-width: 70%;
     height: auto;
-    max-height: 400px;
+    // max-height: 400px;
     object-fit: cover;
+    cursor: pointer;
     // display: block;
   }
 

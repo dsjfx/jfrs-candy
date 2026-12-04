@@ -317,8 +317,12 @@ $radius: $radius-sm;
       }
     }
 
+    p:has(img) {
+      text-align: center;
+    }
+
     img {
-      max-width: 100%;
+      max-width: 80%;
       height: auto;
       border-radius: $radius;
       margin: 0.5rem 0;

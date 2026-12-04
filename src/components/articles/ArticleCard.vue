@@ -39,7 +39,7 @@
     <!-- 内容 -->
     <div class="article-content">
       <div v-if="coverUrl" class="cover-wrap">
-        <img :src="coverUrl" alt="封面" class="cover-thumb" v-if="coverUrl" />
+        <img v-if="coverUrl" :src="coverUrl" alt="封面" class="cover-thumb" @click="openViewer" />
       </div>
       <p class="article-summary">
         {{ truncatedSummary }}
@@ -79,7 +79,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
+import Viewer from 'viewerjs'
+import 'viewerjs/dist/viewer.css'
 import { faComment } from '@fortawesome/free-regular-svg-icons'
 import type { Article } from '@/types/article'
 import { DEFAULT_COLOR } from '@/utils/constant';
@@ -134,6 +136,9 @@ const emit = defineEmits<{
   (e: 'click', article: Article): void
 }>()
 
+// 用于创建临时容器，避免直接对 <img> 初始化时被 Viewer 替换 DOM
+const viewerRef = ref<Viewer | null>(null)
+
 // 计算属性
 const categoryColor = computed(() => {
   let color = props.article.category!.color
@@ -183,6 +188,49 @@ const handleClick = () => {
 
 const handleReadMore = () => {
   emit('read-more', props.article)
+}
+
+const openViewer = () => {
+  if (!coverUrl.value) return
+
+  // 如果已有实例，先销毁，避免重复绑定
+  viewerRef.value?.destroy()
+
+  // Viewer.js 需要作用于一个容器，且容器内至少有一张 img
+  // 这里动态创建一个隐藏容器来承载大图，保证不影响页面原有布局
+  const container = document.createElement('div')
+  const img = document.createElement('img')
+  img.src = coverUrl.value
+  container.appendChild(img)
+
+  viewerRef.value = new Viewer(container, {
+    // 工具栏配置：缩放、旋转、重置等
+    toolbar: {
+      zoomIn: true,
+      zoomOut: true,
+      rotateLeft: true,
+      rotateRight: true,
+      reset: true,
+      prev: false,
+      next: false
+    },
+    // 点击遮罩关闭、ESC 关闭等默认行为均可保留
+    navbar: false,
+    title: false,
+    // 可选：限制缩放范围
+    minZoomRatio: 0.2,
+    maxZoomRatio: 4
+  })
+
+  // 手动触发查看
+  viewerRef.value.view()
+
+  // 监听关闭事件，关闭后销毁实例并清理 DOM
+  container.addEventListener('hidden', () => {
+    viewerRef.value?.destroy()
+    viewerRef.value = null
+    container.remove()
+  })
 }
 
 </script>
@@ -321,10 +369,17 @@ $breakpoint-mobile: 768px;
     }
 
     .cover-thumb {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: transform 0.2s ease;
+
+      &:hover {
+        transform: scale(1.03);
+      }
     }
 
     .article-summary {
