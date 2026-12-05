@@ -8,6 +8,8 @@ import fontawesome from './plugins/fontawesome'
 import { zhCn } from 'element-plus/es/locales.mjs';
 import '@/styles/index.scss'
 
+import { vViewer } from 'v-viewer'
+
 // 全局样式和图标
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 // 按需引入UI组件库
@@ -32,6 +34,8 @@ for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
 app.use(ElementPlus, {
   locale: zhCn,
 });
+
+app.directive('viewer', vViewer)
 
 // 使用插件
 app.use(pinia)

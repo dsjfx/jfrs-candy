@@ -1,9 +1,9 @@
 <template>
-  <div ref="contentRef" class="content-html" v-html="sanitizedHtml"></div>
+  <div ref="contentRef" class="content-html" v-html="sanitizedHtml" v-viewer="{ toolbar: true }"></div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, nextTick, onMounted } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onBeforeMount } from 'vue'
 import DOMPurify from 'dompurify'
 import Prism from 'prismjs'
 import 'prismjs/themes/prism-tomorrow.css'
@@ -207,6 +207,18 @@ onMounted(async () => {
 // expose the internal root element so parent components (like ArticleDetail.vue)
 // can query it directly: parentRef.value.querySelector(...)
 defineExpose({ root: contentRef })
+
+function handleClick() {
+  alert('Hello')
+}
+
+
+onMounted(() => {
+  // contentRef.value?.querySelector('img')?.addEventListener('click', handleClick);
+})
+onBeforeMount(() => {
+  // contentRef.value?.querySelector('img')?.addEventListener('click', handleClick);
+})
 </script>
 
 <style scoped lang="scss">
@@ -327,6 +339,7 @@ $radius: $radius-sm;
       border-radius: $radius;
       margin: 0.5rem 0;
       box-shadow: $shadow;
+      cursor: pointer;
     }
 
     blockquote {

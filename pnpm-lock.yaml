@@ -50,6 +50,9 @@ importers:
       prismjs:
         specifier: ^1.30.0
         version: 1.30.0
+      v-viewer:
+        specifier: ^5.0.0
+        version: 5.0.0(vue@3.5.26(typescript@5.9.3))
       viewerjs:
         specifier: ^1.15.2
         version: 1.15.2
@@ -1794,6 +1797,11 @@ packages:
 
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
+
+  v-viewer@5.0.0:
+    resolution: {integrity: sha512-qAFihXw3KfQwxmzstdIbV6tPFh7yaGz+eDRcZE/rcgZYLvv016K7Iq1d5d0Kknl91UnSXp7IAbIuUxi6lrz2VQ==}
+    peerDependencies:
+      vue: ^3.0.0
 
   viewerjs@1.15.2:
     resolution: {integrity: sha512-CYEqSFfPUSnmn1PjrhYxXOScaUC7n8+NpSqI+MrOSM8wcKPe35MlwQYwksuD5rjFkYv/ePmY5NsUa51uRNN2jA==}
@@ -3557,6 +3565,11 @@ snapshots:
       punycode: 2.3.1
 
   util-deprecate@1.0.2: {}
+
+  v-viewer@5.0.0(vue@3.5.26(typescript@5.9.3)):
+    dependencies:
+      viewerjs: 1.15.2
+      vue: 3.5.26(typescript@5.9.3)
 
   viewerjs@1.15.2: {}
 

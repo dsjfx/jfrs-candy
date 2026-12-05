@@ -20,7 +20,7 @@
           </span>
           <span class="footer-beian-mps">
             <img class="mps" src="@/assets/img/logo-mps.png" alt="mps" />
-            <a v-if="publicSecurityLicense && isDaily" :href="mpsUrl" target="_blank">
+            <a v-if="publicSecurityLicense && !isNote" :href="mpsUrl" target="_blank">
               {{ publicSecurityLicense }}
             </a>
             <a v-if="publicSecurityLicense2 && isNote" :href="mpsUrl2" target="_blank">
@@ -90,15 +90,17 @@ const appSlogan = import.meta.env.VITE_APP_TITLE_SLOGAN || '记记录生活点�
 const adminUrl = import.meta.env.VITE_APP_ADMIN_URL || 'http://localhost:5173'
 const albumUrl = import.meta.env.VITE_APP_ALBUM_URL || 'http://localhost:3001'
 const noteUrl = import.meta.env.VITE_APP_NOTE_URL || 'http://localhost:3002'
+const seriesUrl = import.meta.env.VITE_APP_SERIES_URL || 'http://localhost:3003'
 const { appName } = useAppName()
 const currentYear = new Date().getFullYear()
 
 const navLinks = [
-  { label: '关于', to: '/about' },
+  // { label: '关于', to: '/about' },
   // change to your external http(s) URL when needed
   { label: '管理', to: adminUrl },
   { label: '相册', to: albumUrl },
   { label: '笔记', to: noteUrl },
+  { label: '专栏', to: seriesUrl },
 ]
 
 const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
