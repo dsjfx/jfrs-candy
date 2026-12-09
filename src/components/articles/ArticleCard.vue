@@ -13,11 +13,11 @@
         <!-- 默认内容 -->
         <div class="default-header">
           <!-- <span class="article-date">{{ formattedDate }}</span> -->
-          <span v-if="showComments /**&& (article.comments || 0) > 0*/" class="article-comments">
+          <!-- <span v-if="showComments /**&& (article.comments || 0) > 0*/" class="article-comments">
             <FaIcon :icon="faComment" />
             <span> &nbsp;{{ article.comments || 0 }} </span>
             <span> &nbsp;条评论</span>
-          </span>
+          </span> -->
         </div>
       </slot>
     </div>
@@ -27,14 +27,22 @@
       <span class="article-title-text" @click="handleClick">
         <span>{{ article.title }}</span>
         <span v-if="article.subtitle" class="master-title">
-          <span class="pipe">|</span>
+          <!-- <span class="pipe">|</span> -->
           <span class="subtitle">{{ article.subtitle }}</span>
         </span>
       </span>
+    </h2>
+
+    <div class="article-meta-info">
       <span v-if="showTime && formattedDate" class="article-time">
         {{ formattedDate }}
       </span>
-    </h2>
+      <span v-if="showComments /**&& (article.comments || 0) > 0*/" class="article-comments">
+        <FaIcon :icon="faComment" />
+        <span> &nbsp;{{ article.comments || 0 }} </span>
+        <span> &nbsp;条评论</span>
+      </span>
+    </div>
 
     <!-- 内容 -->
     <div class="article-content">
@@ -296,34 +304,19 @@ $breakpoint-mobile: 768px;
     letter-spacing: 0.5px;
   }
 
-  .article-comments {
-    font-size: 0.85rem;
-    color: var(--text-light, #9CA3AF);
-
-    .comment-icon {
-      margin-right: 0.25rem;
-    }
-  }
-
   .article-title {
     margin-bottom: 0.75rem;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    flex-direction: column;
+    // justify-content: space-between;
+    align-items: flex-start;
     flex-wrap: wrap;
     gap: 1rem;
     font-size: 1.5rem;
     font-weight: 700;
     color: var(--text-primary, #1F2937);
 
-    .article-time {
-      font-size: 0.9rem;
-      color: var(--color-primary, #059669);
-      font-weight: 500;
-      background: rgba(var(--primary-color-rgb, 5, 150, 105), 0.1);
-      padding: 0.25rem 0.75rem;
-      border-radius: 4px;
-    }
+
 
     .article-title-text {
 
@@ -339,21 +332,55 @@ $breakpoint-mobile: 768px;
         .pipe {
           margin: auto 10px;
           color: #5a026b;
-          opacity: .2;
+          opacity: 0;
         }
 
         .subtitle {
           font-weight: 400;
+
+          &::before {
+            content: ' —— ';
+            font-weight: 500;
+            color: #5a026b;
+            opacity: 0.5;
+          }
         }
       }
     }
   }
 
+  .article-meta-info {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    width: 100%;
+
+    .article-time {
+      text-align: right;
+      font-size: 0.9rem;
+      color: var(--color-primary, #059669);
+      font-weight: 500;
+      background: rgba(var(--primary-color-rgb, 5, 150, 105), 0.1);
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+    }
+
+    .article-comments {
+      font-size: 0.85rem;
+      color: var(--text-light, #9CA3AF);
+
+      .comment-icon {
+        margin-right: 0.25rem;
+      }
+    }
+  }
+
   .article-content {
-    margin-bottom: 1rem;
     display: flex;
     gap: 12px;
     align-items: flex-start;
+    margin-top: 5px;
+    margin-bottom: 1rem;
 
     .cover-wrap {
       flex: 0 0 110px;

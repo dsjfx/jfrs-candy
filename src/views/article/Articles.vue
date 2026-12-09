@@ -481,7 +481,7 @@ $breakpoint-mobile: 768px;
 .articles-list {
   margin-top: 20px;
   display: grid;
-  grid-template-columns: 100px 1fr 100px;
+  grid-template-columns: 150px 1fr 150px;
   gap: 1.5rem;
 
   @media (max-width: $breakpoint-mobile) {

@@ -6,10 +6,12 @@ export interface Article {
   id: number
   title: string
   subtitle?: string
+  topic?: string
   content: string
   summary: string
   coverImage?: string
   status: 'draft' | 'published' | 'archived'
+  mode: 1 | 2
 
   // 操作属性
   views?: number | 0

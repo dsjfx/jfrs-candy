@@ -34,13 +34,22 @@
         </nav>
 
         <!-- 文章标题 -->
-        <h1 class="article-title">
-          <span>{{ article.title }}</span>
-          <span v-if="article.subtitle" class="master-title">
-            <span class="pipe">|</span>
-            <span class="subtitle">{{ article.subtitle }}</span>
+        <div v-if="mode == 1" class="article-title-level">
+          <div v-if="article.topic" class="title-topic">{{ article.topic }}</div>
+          <div class="title-main">{{ article.title }}</div>
+          <div v-if="article.subtitle" class="title-subtitle">{{ article.subtitle }}</div>
+        </div>
+        <div v-else class="article-title-flat">
+          <span v-if="article.topic">
+            <span class="flat-topic">{{ article.topic }}</span>
+            <span class="flat-pipe">|</span>
           </span>
-        </h1>
+          <span class="flat-title">{{ article.title }}</span>
+          <span v-if="article.subtitle">
+            <span class="flat-colon">:</span>
+            <span class="flat-subtitle">{{ article.subtitle }}</span>
+          </span>
+        </div>
 
         <!-- 文章元信息 -->
         <div class="article-meta">
@@ -360,6 +369,8 @@ const showBackToTop = ref(false)
 // const showRegister = ref(false)
 
 // ~~~~ Computed properties
+
+const mode = computed(() => article.value.mode ?? 1) // 默认模式为1
 
 const isLoggedIn = computed(() => userStore.isLogin)
 // const user = computed(() => userStore.user)
@@ -809,29 +820,66 @@ $breakpoint-mobile: 768px;
   }
 }
 
-.article-title {
-  margin: 0 0 1.5rem 0;
-  font-size: 2.2rem;
-  font-weight: 700;
+.article-title-flat {
+  margin: 1.5rem 0;
+  font-size: 1.8rem;
+  font-weight: 400;
   line-height: 1.3;
   color: $text-primary;
 
   @media (max-width: $breakpoint-mobile) {
-    font-size: 1.8rem;
+    font-size: 1.5rem;
   }
 
-  .master-title {
-    font-size: 2rem;
+  .flat-topic {
+    opacity: .8;
+  }
 
-    .pipe {
-      margin: auto 20px;
-      font-weight: 600;
-      opacity: .8;
-    }
+  .flat-pipe {
+    margin: 0 10px;
+    font-weight: 500;
+    opacity: .8;
+  }
 
-    .subtitle {
-      font-weight: 400;
-      opacity: 0.7;
+  .flat-title {
+    font-weight: 600;
+    opacity: .9;
+  }
+
+  .flat-colon {
+    margin: auto 10px;
+  }
+
+  .subtitle {
+    opacity: 0.7;
+  }
+
+}
+
+.article-title-level {
+  margin: 1.5rem 0;
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: $text-primary;
+
+  .title-topic {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(var(--category-color-rgb, 5, 150, 105), 1);
+  }
+
+  .title-main {
+    margin-top: 10px;
+  }
+
+  .title-subtitle {
+    margin-left: 20px;
+    font-size: 1.3rem;
+    opacity: 0.7;
+
+    &::before {
+      content: '—— ';
     }
   }
 }
